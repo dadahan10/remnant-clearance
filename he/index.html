@@ -335,14 +335,15 @@ function openItem(j){
     const lim=sizeLimit(it);
     specs+='<tr><td>מידה</td><td>'+col(it,"size")+(lim?'<span class="sizewarn">'+lim+'</span>':'')+'</td></tr>';
   }
-  specs+='<tr><td>זמינות</td><td>רק אחד במלאי · '+it.j_number+'</td></tr></table>';
+  // עמודת "stock" (24.12): מהדורה מוגבלת (כמו R507-RAD מירה) נאמרת במילים, אף פעם לא במספר יחידות.
+  specs+='<tr><td>זמינות</td><td>'+(col(it,"stock")?'מהדורה מוגבלת · יחידות בודדות בלבד':'רק אחד במלאי')+' · '+it.j_number+'</td></tr></table>';
   // מגבלת מידה כבר מוצגת על שורת המידה — לא לחזור עליה בתיבת ההערה.
   if(col(it,"notes") && !sizeLimit(it)) specs+='<div class="itemnote">'+col(it,"notes")+'</div>';
   const wa=encodeURIComponent('שלום Diana Rafael — מעניין אותי "'+titleOf(it)+'" ('+it.j_number+') ממכירת הארכיון.');
   const view = it.site_link ? '<a class="viewlink" target="_blank" href="'+it.site_link+'">לפרטים המלאים באתר ←</a>' : '';
   $("sheet").innerHTML='<div class="top">'+gal+'<div class="info">'+
     '<span class="close" onclick="closeM()">×</span>'+
-    '<div class="type">'+(it.type||'')+' · פריט יחיד במינו</div>'+
+    '<div class="type">'+(it.type||'')+(col(it,"stock")?' · מהדורה מוגבלת':' · פריט יחיד במינו')+'</div>'+
     '<h2>'+titleOf(it)+'</h2>'+
     '<div class="det">'+detailsLine(it)+'</div>'+
     priceBlock(it)+specs+

@@ -338,14 +338,15 @@ function openItem(j){
     const lim=sizeLimit(it);
     specs+='<tr><td>Size</td><td>'+col(it,"size")+(lim?'<span class="sizewarn">'+lim+'</span>':'')+'</td></tr>';
   }
-  specs+='<tr><td>Availability</td><td>Only one in stock · '+it.j_number+'</td></tr></table>';
+  // Column "stock" (24.12): a limited edition (e.g. R507-RAD Mira) says so instead of "only one" — wording only, never a unit count.
+  specs+='<tr><td>Availability</td><td>'+(col(it,"stock")?'Limited edition · only a few made':'Only one in stock')+' · '+it.j_number+'</td></tr></table>';
   // A sizing limit already rides on the Size row — don't repeat it in the note box.
   if(col(it,"notes") && !sizeLimit(it)) specs+='<div class="itemnote">'+col(it,"notes")+'</div>';
   const wa=encodeURIComponent('Hi Diana Rafael — I\'m interested in "'+titleOf(it)+'" ('+it.j_number+') from the archive.');
   const view = it.site_link ? '<a class="viewlink" target="_blank" href="'+it.site_link+'">View full details on dianarafael.com →</a>' : '';
   $("sheet").innerHTML='<div class="top">'+gal+'<div class="info">'+
     '<span class="close" onclick="closeM()">×</span>'+
-    '<div class="type">'+(it.type||'')+' · One of a kind</div>'+
+    '<div class="type">'+(it.type||'')+(col(it,"stock")?' · Limited edition':' · One of a kind')+'</div>'+
     '<h2>'+titleOf(it)+'</h2>'+
     '<div class="det">'+detailsLine(it)+'</div>'+
     priceBlock(it)+specs+
