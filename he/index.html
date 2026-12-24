@@ -233,10 +233,14 @@ function priceIn(it, which, c){
   if(usd==null) return null;
   if(c==="usd") return "$"+Math.round(usd).toLocaleString("en-US");
   const manual = num(col(it,"priceils")), base = num(it.price_usd);
+  // Optional "was_ils" (24.12, R507-RAD): an Israeli anchor set by hand, shown as-is instead of the USD ratio.
+  if(which==="was" && num(col(it,"wasils"))!=null && manual!=null) return "₪"+Math.round(num(col(it,"wasils"))).toLocaleString("en-US");
   const ils = (manual!=null && base) ? Math.round(manual*usd/base) : Math.round(usd*FX*VAT);
   return "₪"+ils.toLocaleString("en-US");
 }
 function discount(it){
+  // In ₪ view with a hand-set was_ils, the % comes from the ₪ pair (R507-RAD: 6,000 → 4,200 = 30%).
+  if(cur==="ils" && num(col(it,"wasils"))!=null && num(col(it,"priceils"))!=null){ const w=num(col(it,"wasils")), n=num(col(it,"priceils")); return w>n ? Math.round((w-n)/w*100) : 0; }
   const now=num(it.price_usd), was=num(it.was_usd);
   return (now!=null && was!=null && was>now) ? Math.round((was-now)/was*100) : 0;
 }
